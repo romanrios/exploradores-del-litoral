@@ -473,12 +473,20 @@ h6 {
   font-size: clamp(1.6rem, 3.2vw, 2.2rem);
   font-weight: 800;
   color: #ffffff;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.4rem;
   letter-spacing: -0.02em;
   display: flex;
   align-items: center;
   gap: 0.6rem;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.video-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+  margin-bottom: 1.5rem;
 }
 
 .video-wrapper {
@@ -671,6 +679,17 @@ h6 {
 
 .info-card.accent-yellow {
   /* sin borde superior */
+}
+
+.fundamentacion-media {
+  margin: 2.75rem 0 3rem;
+}
+
+.fundamentacion-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1.25rem;
 }
 
 .card-subtitle {
@@ -1298,7 +1317,8 @@ footer {
     margin: 3.5rem 0;
   }
 
-  .video-title {
+  .video-title,
+  .video-subtitle {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
