@@ -45,26 +45,49 @@
   <!-- Barra superior / Metadatos -->
   <header class="top-header">
     <div class="top-header-content">
-      <div class="brand-meta">
+      <a href="#inicio" class="brand-meta">
         <span class="brand-meta-title">EXPLORADORES</span>
         <span class="brand-meta-title">DEL LITORAL</span>
-      </div>
-      <a href="https://drive.google.com/open?id=1eR0ZUU8e4tM6Gs96-W2Q8HXQK5SQkwPL&usp=drive_fs" target="_blank"
-        rel="noopener noreferrer" class="btn-top-header">
-        <span>ARCHIVOS</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <line x1="10" y1="14" x2="21" y2="3"></line>
-        </svg>
       </a>
+      <nav class="header-nav" id="primary-nav" aria-label="Navegación principal">
+        <a href="#proyecto" class="header-nav-link">Proyecto</a>
+        <a href="#galeria" class="header-nav-link">Galería</a>
+        <a href="#video" class="header-nav-link">Personajes</a>
+        <a href="#fundamentacion" class="header-nav-link">Fundamentación</a>
+        <a href="#documentos" class="header-nav-link">Documentos</a>
+        <a href="#nosotros" class="header-nav-link">Nosotros</a>
+      </nav>
+      <div class="header-right-group">
+        <div class="header-right-meta">
+          <div class="brand-meta-sub">
+            <span>TFC</span>
+            <span class="brand-meta-bullet">/</span>
+            <span>LDCV</span>
+            <span class="brand-meta-bullet">/</span>
+            <span>FADU UNL</span>
+          </div>
+        </div>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"
+          aria-label="Abrir menú de navegación">
+          <svg class="nav-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="nav-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Hero principal con identidad / logo -->
   <main>
-    <section class="hero">
+    <section class="hero" id="inicio">
       <div class="hero-inner">
         <div class="hero-main">
           <div class="hero-content">
@@ -122,7 +145,7 @@
     </div>
 
     <!-- 1. Sección ¿Qué es Exploradores del Litoral? -->
-    <section class="about-section">
+    <section class="about-section" id="proyecto">
       <div class="about-content-grid">
         <div class="about-text-column">
           <h2 class="about-main-title">¿Qué es Exploradores del Litoral?</h2>
@@ -147,7 +170,7 @@
     </section>
 
     <!-- Galería de imágenes -->
-    <section class="gallery-section" aria-label="Galería de imágenes">
+    <section class="gallery-section" id="galeria" aria-label="Galería de imágenes">
       <h2 class="section-title">
         <span>Galería</span>
       </h2>
@@ -181,7 +204,7 @@
     </dialog>
 
     <!-- 2. Video de personajes: Ciro, Tacho y Lita -->
-    <section class="video-section">
+    <section class="video-section" id="video">
       <div class="video-inner">
         <h2 class="video-title">¡Conocé a Ciro, Tacho y Lita!</h2>
         <div class="video-wrapper">
@@ -195,7 +218,7 @@
 
     <!-- 3. Fundamentación con el resto del contenido -->
     <div class="content-container">
-      <section class="section-block">
+      <section class="section-block" id="fundamentacion">
         <h2 class="section-title">
           <span>Fundamentación</span>
         </h2>
@@ -249,7 +272,7 @@
     </div>
 
     <!-- Documentos del proyecto (Guía docente e Informe final en modal) -->
-    <section class="docs-section" aria-label="Documentos del proyecto">
+    <section class="docs-section" id="documentos" aria-label="Documentos del proyecto">
       <div class="docs-grid">
         <article class="doc-card">
           <div class="doc-card-body">
@@ -344,7 +367,7 @@
     </div>
 
     <!-- 6. Nosotros -->
-    <section class="team-section">
+    <section class="team-section" id="nosotros">
       <h2 class="section-title">
         <span>Nosotros</span>
       </h2>
@@ -419,6 +442,14 @@
       </div>
     </div>
   </footer>
+
+  <!-- Botón volver arriba -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver arriba" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- Fallback de Parallax para navegadores sin soporte nativo de CSS scroll-driven animations -->
   <script>
@@ -534,6 +565,57 @@
     });
     pdfModal.addEventListener('close', () => {
       pdfModalIframe.src = '';
+    });
+
+    // Menú hamburguesa en mobile
+    const navToggle = document.getElementById('nav-toggle');
+    const primaryNav = document.getElementById('primary-nav');
+
+    const closeNav = () => {
+      primaryNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Abrir menú de navegación');
+    };
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        closeNav();
+      } else {
+        primaryNav.classList.add('is-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+        navToggle.setAttribute('aria-label', 'Cerrar menú de navegación');
+      }
+    });
+
+    primaryNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeNav);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        closeNav();
+        navToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (primaryNav.classList.contains('is-open') && !e.target.closest('.top-header')) {
+        closeNav();
+      }
+    });
+
+    // Botón volver arriba
+    const backToTop = document.getElementById('back-to-top');
+    const toggleBackToTop = () => {
+      backToTop.hidden = window.scrollY <= 400;
+    };
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+    toggleBackToTop();
+
+    backToTop.addEventListener('click', () => {
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      window.scrollTo({ top: 0, behavior });
     });
   </script>
 </body>
