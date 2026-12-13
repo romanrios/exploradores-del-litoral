@@ -103,7 +103,9 @@
             </p>
           </div>
 
-          <div class="hero-gallery" id="hero-gallery" aria-label="Galería de imágenes del proyecto"></div>
+          <div class="hero-compass">
+            <img src="assets/brujula.svg" alt="Brújula" class="hero-compass-img">
+          </div>
         </div>
       </div>
     </section>
@@ -500,59 +502,10 @@
       if (!lightbox.open) lightbox.showModal();
     };
 
-    const initHeroGallery = (files) => {
-      const container = document.getElementById('hero-gallery');
-      if (!container || !files.length) return;
-
-      const frag = document.createDocumentFragment();
-      const slides = files.map((file, index) => {
-        const img = document.createElement('img');
-        img.src = `assets/gallery/${encodeURIComponent(file)}`;
-        img.alt = `Registro fotográfico del proyecto (${index + 1})`;
-        img.className = index === 0 ? 'hero-gallery-slide is-active' : 'hero-gallery-slide';
-        if (index === 0) {
-          img.fetchPriority = 'high';
-        } else {
-          img.loading = 'lazy';
-          img.fetchPriority = 'low';
-        }
-        frag.appendChild(img);
-        return img;
-      });
-      container.appendChild(frag);
-
-      if (slides.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-      let active = 0;
-      let timer = null;
-
-      const step = () => {
-        slides[active].classList.remove('is-active');
-        active = (active + 1) % slides.length;
-        slides[active].classList.add('is-active');
-      };
-
-      const start = () => {
-        if (!timer) timer = setInterval(step, 4000);
-      };
-      const stop = () => {
-        clearInterval(timer);
-        timer = null;
-      };
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stop();
-        else start();
-      });
-
-      start();
-    };
-
     try {
       const res = await fetch('assets/gallery/manifest.json');
       if (res.ok) {
         images = await res.json();
-        initHeroGallery(images);
         const fragment = document.createDocumentFragment();
         images.forEach((file, index) => {
           const btn = document.createElement('button');
