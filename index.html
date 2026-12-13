@@ -908,7 +908,7 @@
     const pdfModalIframe = document.getElementById('pdf-modal-iframe');
     const pdfModalClose = document.getElementById('pdf-modal-close');
 
-    document.querySelectorAll('.btn-doc-view').forEach((btn) => {
+    document.querySelectorAll('.btn-doc-view[data-pdf-preview]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const { pdfPreview, pdfTitle } = btn.dataset;
         pdfModalTitle.textContent = pdfTitle;
