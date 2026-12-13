@@ -337,7 +337,7 @@ h6 {
 }
 
 .hero-compass-img {
-  width: clamp(155px, 20vw, 225px);
+  width: clamp(120px, 16vw, 175px);
   height: auto;
   display: block;
   animation: spin-compass 24s linear infinite;
@@ -1247,7 +1247,7 @@ footer {
   }
 
   .hero-compass-img {
-    width: 150px;
+    width: 120px;
   }
 
   .about-content-grid {
@@ -1395,7 +1395,7 @@ footer {
   }
 
   .hero-compass-img {
-    width: 130px;
+    width: 105px;
     height: auto;
   }
 
