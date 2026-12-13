@@ -294,15 +294,19 @@ h6 {
 
 /* Hero Principal con Logo y Fondo Verde */
 .hero {
-  background-color: var(--color-verde);
+  background-color: #3d6b4c;
   color: #ffffff;
-  padding: 4rem 1.5rem 3.5rem;
-  border-bottom: 2px solid var(--color-borde);
+  min-height: calc(100svh - 68px);
+  padding: 3.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .hero-inner {
+  width: 100%;
   max-width: 1140px;
   margin: 0 auto;
   display: flex;
@@ -487,11 +491,11 @@ h6 {
 
 /* Ficha Técnica / Créditos */
 .credits-strip {
-  background: var(--color-crema-claro);
-  border-top: 2px solid var(--color-borde);
+  background: var(--color-verde);
+  color: #ffffff;
   border-bottom: 2px solid var(--color-borde);
   padding: 2.5rem 1.5rem;
-  margin-top: 1.5rem;
+  margin-top: 0;
 }
 
 .credits-inner {
@@ -503,34 +507,36 @@ h6 {
 }
 
 .credit-box {
-  border-left: 3.5px solid var(--color-verde);
+  border-left: 3px solid rgba(255, 255, 255, 0.85);
   padding-left: 1rem;
 }
 
 .credit-box.tutor {
-  border-left-color: var(--color-amarillo);
+  border-left-color: rgba(255, 255, 255, 0.85);
 }
 
 .credit-heading {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: var(--color-verde);
+  color: #ffffff;
+  opacity: 0.9;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   font-weight: 700;
   letter-spacing: 0.05em;
 }
 
 .credit-box.tutor .credit-heading {
-  color: var(--color-verde-oscuro);
+  color: #ffffff;
 }
 
 .credit-names {
   list-style: none;
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--color-texto);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.5;
 }
 
 .credit-names li {
@@ -1361,6 +1367,11 @@ footer {
   .parallax-divider {
     height: clamp(190px, 40vw, 260px);
     margin: 3rem 0;
+  }
+
+  .hero {
+    min-height: calc(100svh - 60px);
+    padding: 2.5rem 1.5rem;
   }
 
   .hero-inner {
