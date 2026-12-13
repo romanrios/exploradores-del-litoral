@@ -140,12 +140,30 @@
       </div>
     </section>
 
-    <!-- Galería de imágenes -->
-    <section class="gallery-section" id="galeria" aria-label="Galería de imágenes">
-      <h2 class="section-title">
-        <span>Galería</span>
-      </h2>
-      <div class="gallery-grid" id="gallery-grid"></div>
+    <!-- Galería de imágenes (slide horizontal) -->
+    <section class="gallery-section" id="galeria" aria-roledescription="carousel" aria-label="Galería de imágenes">
+      <div class="gallery-header">
+        <h2 class="section-title gallery-title">
+          <span>Galería</span>
+        </h2>
+        <div class="gallery-controls">
+          <button type="button" class="gallery-nav-btn" data-direction="previous" aria-label="Imagen anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="gallery-nav-btn" data-direction="next" aria-label="Siguiente imagen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="gallery-track" id="gallery-grid" tabindex="0" role="group" aria-label="Imágenes"></div>
+      <p class="visually-hidden" role="status" aria-live="polite" id="gallery-status"></p>
+      <nav class="gallery-markers" id="gallery-markers" aria-label="Elegir imagen"></nav>
     </section>
 
     <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Vista ampliada de imagen" closedby="any">
@@ -509,32 +527,367 @@
       if (!lightbox.open) lightbox.showModal();
     };
 
+    const initGalleryCarousel = (files) => {
+      const section = grid.closest('.gallery-section');
+      const markersNav = document.getElementById('gallery-markers');
+      const statusEl = document.getElementById('gallery-status');
+      const prevControl = section.querySelector('[data-direction="previous"]');
+      const nextControl = section.querySelector('[data-direction="next"]');
+
+      const total = files.length;
+      const slidesFrag = document.createDocumentFragment();
+      const markersFrag = document.createDocumentFragment();
+
+      const createSlide = (file, index, isClone) => {
+        const slide = document.createElement('div');
+        slide.className = isClone ? 'gallery-slide is-clone' : 'gallery-slide';
+        slide.dataset.index = String(index);
+
+        if (isClone) {
+          slide.setAttribute('aria-hidden', 'true');
+        } else {
+          slide.setAttribute('role', 'group');
+          slide.setAttribute('aria-roledescription', 'slide');
+          slide.setAttribute('aria-label', `${index + 1} de ${total}`);
+        }
+
+        const item = document.createElement(isClone ? 'div' : 'button');
+        if (!isClone) {
+          item.type = 'button';
+          item.setAttribute('aria-label', `Ampliar imagen ${index + 1} de ${total}`);
+        }
+        item.className = 'gallery-item';
+
+        const img = document.createElement('img');
+        img.src = `assets/gallery/${encodeURIComponent(file)}`;
+        img.alt = isClone ? '' : `Registro fotográfico del proyecto (${index + 1})`;
+        img.loading = 'lazy';
+        img.draggable = false;
+
+        item.appendChild(img);
+        slide.appendChild(item);
+        return slide;
+      };
+
+      // Tres bloques contiguos [clones previos, originales, clones siguientes] para loop infinito continuo sin retroceso
+      files.forEach((file, index) => slidesFrag.appendChild(createSlide(file, index, true)));
+      files.forEach((file, index) => {
+        slidesFrag.appendChild(createSlide(file, index, false));
+
+        const marker = document.createElement('button');
+        marker.type = 'button';
+        marker.className = 'gallery-marker';
+        marker.setAttribute('aria-label', `Ir a imagen ${index + 1}`);
+        if (index === 0) marker.setAttribute('aria-current', 'true');
+        markersFrag.appendChild(marker);
+      });
+      files.forEach((file, index) => slidesFrag.appendChild(createSlide(file, index, true)));
+
+      grid.appendChild(slidesFrag);
+      markersNav.appendChild(markersFrag);
+
+      const allSlides = Array.from(grid.children);
+      const markers = Array.from(markersNav.children);
+      const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let settledLogicalIndex = 0;
+      let activeMarkerIndex = 0;
+      let pendingDomIndex = null;
+      let isJumping = false;
+      let jumpRaf1 = 0;
+      let jumpRaf2 = 0;
+      let scrollRaf = 0;
+      let settleTimer = 0;
+
+      const setInstantScroll = (targetLeft) => {
+        cancelAnimationFrame(jumpRaf1);
+        cancelAnimationFrame(jumpRaf2);
+        isJumping = true;
+        grid.classList.add('is-jumping');
+        void grid.offsetWidth;
+        grid.scrollLeft = Math.round(targetLeft);
+        jumpRaf1 = requestAnimationFrame(() => {
+          jumpRaf2 = requestAnimationFrame(() => {
+            grid.classList.remove('is-jumping');
+            isJumping = false;
+          });
+        });
+      };
+
+      const getSnapLeft = (slide) =>
+        slide.offsetLeft - (grid.clientWidth - slide.offsetWidth) / 2;
+
+      const getCycleWidth = () =>
+        allSlides[total].getBoundingClientRect().left - allSlides[0].getBoundingClientRect().left;
+
+      const getNearestDomIndex = () => {
+        const center = grid.scrollLeft + grid.clientWidth / 2;
+        let bestIdx = total;
+        let bestDist = Infinity;
+        for (let i = 0; i < allSlides.length; i++) {
+          const s = allSlides[i];
+          const dist = Math.abs(s.offsetLeft + s.offsetWidth / 2 - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        return bestIdx;
+      };
+
+      const setActiveMarker = (logicalIndex) => {
+        if (logicalIndex === activeMarkerIndex) return;
+        markers[activeMarkerIndex]?.removeAttribute('aria-current');
+        markers[logicalIndex]?.setAttribute('aria-current', 'true');
+        activeMarkerIndex = logicalIndex;
+      };
+
+      const normalizeInfinite = (duringDrag = false) => {
+        const cycle = getCycleWidth();
+        if (cycle <= 0) return 0;
+
+        const startBound = getSnapLeft(allSlides[total]);
+        const endBound = startBound + cycle;
+        const halfSlide = allSlides[total].offsetWidth / 2;
+
+        let shift = 0;
+        if (grid.scrollLeft < startBound - halfSlide) {
+          shift = cycle;
+        } else if (grid.scrollLeft >= endBound - halfSlide) {
+          shift = -cycle;
+        }
+
+        if (shift !== 0) {
+          if (duringDrag) {
+            isJumping = true;
+            grid.scrollLeft += shift;
+            isJumping = false;
+          } else {
+            setInstantScroll(grid.scrollLeft + shift);
+          }
+        }
+        return shift;
+      };
+
+      const scrollToDomIndex = (domIndex, instant = false) => {
+        const slide = allSlides[domIndex];
+        if (!slide) return;
+        pendingDomIndex = domIndex;
+        setActiveMarker(Number(slide.dataset.index));
+        grid.scrollTo({
+          left: getSnapLeft(slide),
+          behavior: instant || reducedMotion() ? 'auto' : 'smooth'
+        });
+      };
+
+      const onSettle = (isInitial = false) => {
+        if (isJumping || isDragging) return;
+        pendingDomIndex = null;
+
+        normalizeInfinite(false);
+
+        const domIdx = getNearestDomIndex();
+        const logicalIdx = Number(allSlides[domIdx].dataset.index);
+        setActiveMarker(logicalIdx);
+
+        if (!isInitial && logicalIdx !== settledLogicalIndex) {
+          statusEl.textContent = `Imagen ${logicalIdx + 1} de ${total}`;
+        }
+        settledLogicalIndex = logicalIdx;
+      };
+
+      const navigateBy = (delta) => {
+        let baseDom = pendingDomIndex ?? getNearestDomIndex();
+        // Si estamos cerca de los bordes extremos por clics muy rápidos, normalizar al bloque central primero
+        if (baseDom + delta < 2 || baseDom + delta >= allSlides.length - 2) {
+          const shift = normalizeInfinite(false);
+          if (shift !== 0) {
+            baseDom += shift > 0 ? total : -total;
+          }
+        }
+        const nextDom = Math.max(0, Math.min(allSlides.length - 1, baseDom + delta));
+        scrollToDomIndex(nextDom);
+      };
+
+      prevControl.addEventListener('click', () => navigateBy(-1));
+      nextControl.addEventListener('click', () => navigateBy(1));
+
+      markers.forEach((marker, targetLogical) => {
+        marker.addEventListener('click', () => {
+          const currentDom = pendingDomIndex ?? getNearestDomIndex();
+          // Elegir la copia más cercana (priorizando avanzar hacia adelante en caso de empate)
+          const candidates = [targetLogical, total + targetLogical, 2 * total + targetLogical];
+          let bestDom = candidates[1];
+          let bestDist = Infinity;
+          for (const cand of candidates) {
+            const dist = Math.abs(cand - currentDom);
+            if (dist < bestDist || (dist === bestDist && cand > currentDom)) {
+              bestDist = dist;
+              bestDom = cand;
+            }
+          }
+          if (bestDom === currentDom && pendingDomIndex === null) return;
+          scrollToDomIndex(bestDom);
+        });
+      });
+
+      // Soporte de arrastre con mouse (draggeable) y apertura de lightbox al hacer clic sin arrastrar
+      let isPointerDown = false;
+      let isDragging = false;
+      let suppressClick = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let lastPointerX = 0;
+      let lastPointerTime = 0;
+      let velocityX = 0;
+
+      const blockImageSelection = (e) => e.preventDefault();
+      grid.addEventListener('selectstart', blockImageSelection);
+      grid.addEventListener('dragstart', blockImageSelection);
+
+      grid.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        isPointerDown = true;
+        isDragging = false;
+        dragStartX = e.clientX;
+        dragStartScroll = grid.scrollLeft;
+        lastPointerX = e.clientX;
+        lastPointerTime = performance.now();
+        velocityX = 0;
+      });
+
+      grid.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - dragStartX;
+        if (!isDragging && Math.abs(dx) > 6) {
+          isDragging = true;
+          pendingDomIndex = null;
+          grid.classList.add('is-dragging');
+          grid.setPointerCapture(e.pointerId);
+        }
+        if (!isDragging) return;
+
+        const now = performance.now();
+        const dt = now - lastPointerTime;
+        if (dt > 0) {
+          velocityX = (e.clientX - lastPointerX) / dt;
+          lastPointerX = e.clientX;
+          lastPointerTime = now;
+        }
+
+        grid.scrollLeft = dragStartScroll - dx;
+        const shift = normalizeInfinite(true);
+        if (shift !== 0) {
+          dragStartScroll += shift;
+        }
+
+        const nearest = getNearestDomIndex();
+        setActiveMarker(Number(allSlides[nearest].dataset.index));
+      });
+
+      const endDrag = (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (!isDragging) return;
+
+        isDragging = false;
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 50);
+
+        if (grid.hasPointerCapture(e.pointerId)) {
+          grid.releasePointerCapture(e.pointerId);
+        }
+        grid.classList.remove('is-dragging');
+
+        // Inercia libre al soltar, sin ajuste automático a ninguna imagen
+        if (reducedMotion() || Math.abs(velocityX) < 0.05) {
+          onSettle(false);
+          return;
+        }
+        let v = -velocityX * 16;
+        const glide = () => {
+          if (isPointerDown) return;
+          grid.scrollLeft += v;
+          normalizeInfinite(true);
+          v *= 0.94;
+          if (Math.abs(v) > 0.4) {
+            requestAnimationFrame(glide);
+          } else {
+            onSettle(false);
+          }
+        };
+        requestAnimationFrame(glide);
+      };
+
+      grid.addEventListener('pointerup', endDrag);
+      grid.addEventListener('pointercancel', endDrag);
+
+      grid.addEventListener('click', (e) => {
+        if (suppressClick) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        const slide = e.target.closest('.gallery-slide');
+        if (slide) {
+          openLightbox(Number(slide.dataset.index));
+        }
+      }, true);
+
+      grid.addEventListener('scroll', () => {
+        if (isJumping || isDragging) return;
+        // Protección si un swipe táctil continuo muy largo se acerca a los extremos físicos
+        const edgeMargin = allSlides[0].offsetWidth * 2;
+        if (grid.scrollLeft < edgeMargin || grid.scrollLeft > grid.scrollWidth - grid.clientWidth - edgeMargin) {
+          normalizeInfinite(false);
+        }
+        if (pendingDomIndex !== null || scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          const domIdx = getNearestDomIndex();
+          setActiveMarker(Number(allSlides[domIdx].dataset.index));
+        });
+      }, { passive: true });
+
+      if ('onscrollend' in window) {
+        grid.addEventListener('scrollend', () => onSettle(false));
+      } else {
+        grid.addEventListener('scroll', () => {
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => onSettle(false), 120);
+        }, { passive: true });
+      }
+
+      // Posicionar inicialmente en la primera foto del bloque central de forma instantánea (sin autoplay ni desplazamiento inicial)
+      setInstantScroll(getSnapLeft(allSlides[total]));
+
+      window.addEventListener('resize', () => {
+        const targetSlide = allSlides[total + settledLogicalIndex];
+        if (targetSlide) {
+          setInstantScroll(getSnapLeft(targetSlide));
+        }
+      }, { passive: true });
+    };
+
     try {
       const res = await fetch('assets/gallery/manifest.json');
       if (res.ok) {
         images = await res.json();
-        const fragment = document.createDocumentFragment();
-        images.forEach((file, index) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'gallery-item';
-          btn.setAttribute('aria-label', `Ampliar imagen ${index + 1} de ${images.length}`);
-
-          const img = document.createElement('img');
-          img.src = `assets/gallery/${encodeURIComponent(file)}`;
-          img.alt = `Registro fotográfico del proyecto (${index + 1})`;
-          img.loading = 'lazy';
-
-          btn.appendChild(img);
-          btn.addEventListener('click', () => openLightbox(index));
-          fragment.appendChild(btn);
-        });
-        grid.appendChild(fragment);
+        if (images.length) {
+          initGalleryCarousel(images);
+        } else {
+          grid.closest('.gallery-section')?.setAttribute('hidden', '');
+        }
       }
     } catch {
       // Si falla la carga del manifiesto, ocultar la sección vacía
       grid.closest('.gallery-section')?.setAttribute('hidden', '');
     }
+
+    lightboxImg.draggable = false;
+    const blockLightboxSelection = (e) => e.preventDefault();
+    lightbox.addEventListener('selectstart', blockLightboxSelection);
+    lightbox.addEventListener('dragstart', blockLightboxSelection);
 
     closeBtn.addEventListener('click', () => lightbox.close());
     prevBtn.addEventListener('click', () => showImage(currentIndex - 1));

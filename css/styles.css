@@ -1465,17 +1465,157 @@ footer {
   }
 }
 
-/* Galería de Imágenes Minimalista */
-.gallery-section {
-  max-width: 1140px;
-  margin: 4rem auto 0;
-  padding: 0 1.5rem;
+/* Galería de Imágenes Minimalista (Slide Horizontal) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 0.9rem;
+.gallery-section {
+  width: 100%;
+  margin: 4rem 0 0;
+  padding: 0;
+}
+
+.gallery-header {
+  max-width: 1140px;
+  margin: 0 auto 1.25rem;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gallery-title {
+  margin-bottom: 0;
+}
+
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gallery-nav-btn {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-borde);
+  background: #ffffff;
+  color: var(--color-verde-oscuro);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 12px -4px rgba(74, 124, 90, 0.18);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.gallery-nav-btn:hover {
+  background: var(--color-verde);
+  border-color: var(--color-verde);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.gallery-nav-btn:focus-visible {
+  outline: 3px solid var(--color-amarillo);
+  outline-offset: 2px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+  padding: 0.35rem 0 0.65rem;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-track::selection,
+.gallery-slide::selection,
+.gallery-item::selection,
+.gallery-item img::selection,
+.lightbox-img::selection {
+  background: transparent;
+}
+
+.gallery-track.is-dragging,
+.gallery-track.is-jumping {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+.gallery-track.is-dragging {
+  cursor: grabbing;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track:focus-visible {
+  outline: 3px solid var(--color-verde);
+  outline-offset: -3px;
+}
+
+.gallery-slide {
+  flex: 0 0 clamp(260px, 32vw, 440px);
+  scroll-snap-align: center;
+}
+
+.gallery-markers {
+  max-width: 1140px;
+  margin: 0.85rem auto 0;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.1rem;
+}
+
+.gallery-marker {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 7px solid transparent;
+  background: rgba(74, 124, 90, 0.3);
+  background-clip: padding-box;
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  padding: 0;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery-marker[aria-current="true"] {
+  width: 36px;
+  background: var(--color-verde);
+  background-clip: padding-box;
+}
+
+.gallery-marker:focus-visible {
+  outline: 2px solid var(--color-verde-oscuro);
+  outline-offset: 0;
 }
 
 .gallery-item {
@@ -1504,12 +1644,21 @@ footer {
   outline-offset: 2px;
 }
 
+.gallery-track.is-dragging .gallery-item {
+  cursor: grabbing;
+}
+
 .gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  pointer-events: none;
   transition: transform 0.3s ease;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .gallery-item:hover img {
@@ -1548,6 +1697,10 @@ footer {
   display: block;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
   background: #141c16;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .lightbox-close,
@@ -1622,9 +1775,12 @@ footer {
     margin-top: 3rem;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
+  .gallery-track {
+    gap: 0.75rem;
+  }
+
+  .gallery-slide {
+    flex: 0 0 82vw;
   }
 
   .lightbox-close {
