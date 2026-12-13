@@ -248,10 +248,97 @@
       <img src="assets/fondo-tacho.jpg" alt="" class="parallax-img" loading="lazy">
     </div>
 
-    <!-- 4. Informe final y piezas gráficas -->
+    <!-- Documentos del proyecto (Guía docente e Informe final en modal) -->
+    <section class="docs-section" aria-label="Documentos del proyecto">
+      <div class="docs-grid">
+        <article class="doc-card">
+          <div class="doc-card-body">
+            <h2 class="doc-card-title">Guía docente</h2>
+            <p class="doc-card-description">
+              Material de apoyo para el equipo docente de nivel inicial con orientaciones pedagógicas y dinámicas para la sala.
+            </p>
+          </div>
+          <div class="doc-card-actions">
+            <button type="button" class="btn-doc-view"
+              data-pdf-preview="https://drive.google.com/file/d/1r-gNQ0q6GGFEJ7q6EjHoaEOebZ5D3AB5/preview"
+              data-pdf-link="https://drive.google.com/file/d/1r-gNQ0q6GGFEJ7q6EjHoaEOebZ5D3AB5/view?usp=drive_link"
+              data-pdf-title="Guía docente">
+              <span>LEER GUÍA DOCENTE</span>
+            </button>
+            <a href="https://drive.google.com/file/d/1r-gNQ0q6GGFEJ7q6EjHoaEOebZ5D3AB5/view?usp=drive_link"
+              target="_blank" rel="noopener noreferrer" class="guide-external-link">
+              <span>ABRIR EN DRIVE</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="doc-card">
+          <div class="doc-card-body">
+            <h2 class="doc-card-title">Informe final</h2>
+            <p class="doc-card-description">
+              Documento académico completo del Trabajo Final de Carrera con relevamiento teórico, diagnóstico, fundamentación y diseño de la experiencia.
+            </p>
+          </div>
+          <div class="doc-card-actions">
+            <button type="button" class="btn-doc-view"
+              data-pdf-preview="https://drive.google.com/file/d/180k9s4dWam7ihIsXUP5SLqz_o2OwpDni/preview"
+              data-pdf-link="https://drive.google.com/file/d/180k9s4dWam7ihIsXUP5SLqz_o2OwpDni/view?usp=drive_link"
+              data-pdf-title="Informe final">
+              <span>LEER INFORME FINAL</span>
+            </button>
+            <a href="https://drive.google.com/file/d/180k9s4dWam7ihIsXUP5SLqz_o2OwpDni/view?usp=drive_link"
+              target="_blank" rel="noopener noreferrer" class="guide-external-link">
+              <span>ABRIR EN DRIVE</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Modal nativo para lectura de PDFs sin competir con el scroll de la página -->
+    <dialog class="pdf-modal" id="pdf-modal" aria-labelledby="pdf-modal-title" closedby="any">
+      <div class="pdf-modal-header">
+        <h3 class="pdf-modal-title" id="pdf-modal-title">Documento</h3>
+        <div class="pdf-modal-controls">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="guide-external-link" id="pdf-modal-external">
+            <span>ABRIR EN DRIVE</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <button type="button" class="pdf-modal-close" id="pdf-modal-close" aria-label="Cerrar visor de documento">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe id="pdf-modal-iframe" class="pdf-modal-iframe" src="" title="Visor de documento" allow="autoplay"></iframe>
+      </div>
+    </dialog>
+
+    <!-- 4. Archivos del proyecto -->
     <section class="report-section">
       <div class="report-content">
-        <h2 class="report-title">Informe final</h2>
+        <h2 class="report-title">Archivos del proyecto</h2>
         <p class="report-description">
           Accedé a la carpeta completa con el documento académico del informe final junto a todas las piezas gráficas,
           recursos didácticos y materiales de diseño desarrollados para el proyecto.
@@ -454,6 +541,32 @@
     lightbox.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
       else if (e.key === 'ArrowRight') showImage(currentIndex + 1);
+    });
+
+    // Modal de lectura de PDFs (Guía docente e Informe final)
+    const pdfModal = document.getElementById('pdf-modal');
+    const pdfModalTitle = document.getElementById('pdf-modal-title');
+    const pdfModalIframe = document.getElementById('pdf-modal-iframe');
+    const pdfModalExternal = document.getElementById('pdf-modal-external');
+    const pdfModalClose = document.getElementById('pdf-modal-close');
+
+    document.querySelectorAll('.btn-doc-view').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const { pdfPreview, pdfLink, pdfTitle } = btn.dataset;
+        pdfModalTitle.textContent = pdfTitle;
+        pdfModalIframe.title = `${pdfTitle} - Exploradores del Litoral`;
+        pdfModalIframe.src = pdfPreview;
+        pdfModalExternal.href = pdfLink;
+        if (!pdfModal.open) pdfModal.showModal();
+      });
+    });
+
+    pdfModalClose.addEventListener('click', () => pdfModal.close());
+    pdfModal.addEventListener('click', (e) => {
+      if (e.target === pdfModal) pdfModal.close();
+    });
+    pdfModal.addEventListener('close', () => {
+      pdfModalIframe.src = '';
     });
   </script>
 </body>
