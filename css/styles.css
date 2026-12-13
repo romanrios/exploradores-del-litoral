@@ -489,37 +489,33 @@ h6 {
   border-radius: 1.25rem;
 }
 
-/* Ficha Técnica / Créditos */
-.credits-strip {
-  background: var(--color-verde);
-  color: #ffffff;
-  border-bottom: 2px solid var(--color-borde);
-  padding: 2.5rem 1.5rem;
-  margin-top: 0;
+/* Ficha Técnica / Créditos en el Footer */
+.footer-credits {
+  max-width: 1140px;
+  margin: 0 auto 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .credits-inner {
-  max-width: 1140px;
-  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 2rem;
 }
 
 .credit-box {
-  border-left: 3px solid rgba(255, 255, 255, 0.85);
+  border-left: 3px solid rgba(255, 255, 255, 0.65);
   padding-left: 1rem;
 }
 
 .credit-box.tutor {
-  border-left-color: rgba(255, 255, 255, 0.85);
+  border-left-color: rgba(255, 255, 255, 0.65);
 }
 
 .credit-heading {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: #ffffff;
-  opacity: 0.9;
+  font-size: 0.78rem;
+  color: #9cb1a2;
   text-transform: uppercase;
   margin-bottom: 0.45rem;
   font-weight: 700;
@@ -527,16 +523,16 @@ h6 {
 }
 
 .credit-box.tutor .credit-heading {
-  color: #ffffff;
+  color: #9cb1a2;
 }
 
 .credit-names {
   list-style: none;
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 400;
-  color: #ffffff;
-  line-height: 1.5;
+  color: #e4ebe6;
+  line-height: 1.55;
 }
 
 .credit-names li {
@@ -1392,8 +1388,13 @@ footer {
     border-radius: 1rem;
   }
 
-  .hero-credits {
-    margin-top: 1.8rem;
+  .footer-credits {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .credits-inner {
+    gap: 1.5rem;
   }
 
   .footer-content {
