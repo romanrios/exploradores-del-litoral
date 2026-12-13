@@ -1591,7 +1591,7 @@ footer {
 
 .docs-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
@@ -1641,6 +1641,10 @@ footer {
   border: 1.5px solid var(--color-verde-oscuro);
   padding: 0.55rem 1.15rem;
   border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 0.2s ease, transform 0.15s ease;
