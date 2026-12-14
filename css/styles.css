@@ -1580,42 +1580,20 @@ footer {
 .gallery-slide {
   flex: 0 0 clamp(260px, 32vw, 440px);
   scroll-snap-align: center;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.gallery-markers {
+.gallery-counter {
   max-width: 1140px;
-  margin: 0.85rem auto 0;
+  margin: 0.9rem auto 0;
   padding: 0 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.1rem;
-}
-
-.gallery-marker {
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border: 7px solid transparent;
-  background: rgba(74, 124, 90, 0.3);
-  background-clip: padding-box;
-  border-radius: 999px;
-  cursor: pointer;
-  touch-action: manipulation;
-  padding: 0;
-  transition: width 0.2s ease, background-color 0.2s ease;
-}
-
-.gallery-marker[aria-current="true"] {
-  width: 36px;
-  background: var(--color-verde);
-  background-clip: padding-box;
-}
-
-.gallery-marker:focus-visible {
-  outline: 2px solid var(--color-verde-oscuro);
-  outline-offset: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-verde-oscuro);
+  letter-spacing: 0.05em;
 }
 
 .gallery-item {
@@ -1631,6 +1609,9 @@ footer {
   display: block;
   width: 100%;
   touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
